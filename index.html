@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avinash Khadse — .NET Backend &amp; Microservices Engineer</title>
+  <meta name="description" content="Avinash Khadse — .NET Software Engineer (4+ yrs) specializing in C#, .NET Core, Microservices, SignalR, Redis, RabbitMQ, SQL Server, Docker on Linux, and IIS." />
+  <meta property="og:title" content="Avinash Khadse — .NET Backend &amp; Microservices Engineer" />
+  <meta property="og:description" content="4+ years building high-throughput .NET backends, real-time platforms, and enterprise systems across GammaStack, Cummins, Invatu &amp; Synechron." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://avinashkhadse.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230C131C' stroke='%232DD4BF' stroke-width='3'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='26' fill='%235EEAD4'%3EAK%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            obsidian: '#05090E',
+            surface: '#0C131C',
+            surfaceAlt: '#111B27',
+            tealGlow: '#2DD4BF',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #05090E;
+      color: #E2E8F0;
+      background-image:
+        radial-gradient(ellipse 70% 45% at 50% -10%, rgba(20, 184, 166, 0.16), transparent 65%),
+        radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 26px 26px;
+      background-attachment: fixed;
+    }
+    .glass-card {
+      background: rgba(12, 19, 28, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .glass-card:hover {
+      border-color: rgba(45, 212, 191, 0.32);
+    }
+    .teal-ring {
+      box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.45), 0 0 28px rgba(20, 184, 166, 0.18);
+    }
+    @keyframes flowDash {
+      to { stroke-dashoffset: -28; }
+    }
+    .pipe-line {
+      stroke-dasharray: 8 6;
+      animation: flowDash 1.2s linear infinite;
+    }
+    .pipe-line.slow {
+      animation: flowDash 3.6s linear infinite;
+      stroke: #F59E0B;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    .live-dot {
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+    .tab-btn-active {
+      background: rgba(20, 184, 166, 0.16);
+      color: #5EEAD4;
+      border-color: rgba(45, 212, 191, 0.45);
+    }
+    .focus-ring {
+      box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.7), 0 10px 30px rgba(20, 184, 166, 0.22);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-teal-500/30 selection:text-teal-200 overflow-x-hidden">
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#05090E]/85 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+        <span class="h-8 w-8 rounded-lg bg-teal-500/15 border border-teal-400/35 flex items-center justify-center font-mono text-xs font-semibold text-teal-300 group-hover:bg-teal-500/25 transition">AK</span>
+        <span class="font-semibold text-slate-100 tracking-tight hidden sm:inline">Avinash Khadse</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-400">
+        <a href="#architecture" class="hover:text-teal-300 transition">Architecture</a>
+        <a href="#errp-demo" class="hover:text-teal-300 transition">ERRP Demo</a>
+        <a href="#experience" class="hover:text-teal-300 transition">Experience</a>
+        <a href="#stack" class="hover:text-teal-300 transition">Stack</a>
+        <a href="#projects" class="hover:text-teal-300 transition">Projects</a>
+      </nav>
+
+      <!-- Dual Market Switcher (India Default) -->
+      <div class="flex items-center gap-1 p-1 rounded-full bg-slate-900/90 border border-white/10 shrink-0" role="group" aria-label="Recruiter Region Mode">
+        <button id="modeIndiaBtn" type="button" class="px-3 py-1 rounded-full text-xs font-medium border border-transparent transition tab-btn-active">India</button>
+        <button id="modeGlobalBtn" type="button" class="px-3 py-1 rounded-full text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent transition">Global</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16 space-y-16 sm:space-y-24">
+
+    <!-- HERO SECTION -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <div class="lg:col-span-8 space-y-6">
+        <div class="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-teal-500/10 border border-teal-400/25 text-xs font-mono text-teal-300">
+          <span class="h-2 w-2 rounded-full bg-teal-400 live-dot"></span>
+          <span id="availabilityBadge">Open to India Opportunities · Remote / Hybrid / Onsite</span>
+          <span class="text-slate-500 hidden sm:inline">|</span>
+          <span id="liveClock" class="text-slate-300 hidden sm:inline">IST --:--</span>
+        </div>
+
+        <div class="space-y-3">
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.12]">
+            .NET Backend &<br class="hidden sm:block" />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-300 via-cyan-300 to-emerald-300">Microservices Engineer</span>
+          </h1>
+          <p id="heroSubtitle" class="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
+            4+ years experience across <span class="text-slate-100 font-medium">GammaStack, Cummins, Invatu & Synechron</span> delivering .NET Core APIs, Microservices, WebForms/MVC enterprise systems, and SQL Server optimization — including a solo 0-to-1 global ERRP portal build and a ~75% faster 30M+ record pipeline.
+          </p>
+        </div>
+
+        <!-- Primary CTAs (India CV Primary by Default) -->
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <button id="indiaCvBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-teal-400 text-slate-950 font-semibold text-sm hover:bg-teal-300 transition focus-ring">
+            <i data-lucide="file-badge" class="w-4 h-4"></i>
+            Detailed CV (India)
+          </button>
+          <button id="globalResumeBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-slate-100 font-medium text-sm hover:border-teal-400/50 hover:text-teal-200 transition">
+            <i data-lucide="file-text" class="w-4 h-4"></i>
+            Global Resume (1-Page)
+          </button>
+          <a href="https://www.linkedin.com/in/avinashkhadse" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900/70 border border-white/10 text-slate-200 font-medium text-sm hover:border-sky-400/50 hover:text-sky-300 transition">
+            <i data-lucide="linkedin" class="w-4 h-4"></i>
+            LinkedIn
+          </a>
+          <a href="https://github.com/avinashkhadse" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900/70 border border-white/10 text-slate-200 font-medium text-sm hover:border-white/30 hover:text-white transition">
+            <i data-lucide="github" class="w-4 h-4"></i>
+            GitHub
+          </a>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 text-xs font-mono text-slate-400 pt-1">
+          <span class="inline-flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-teal-400"></i> <span id="locationLine">Jalna, Maharashtra · Pune / Bengaluru / Hyderabad / Remote</span></span>
+          <button id="copyEmailBtn" type="button" class="inline-flex items-center gap-1.5 hover:text-teal-300 transition">
+            <i data-lucide="mail" class="w-3.5 h-3.5 text-teal-400"></i>
+            avinashkhadse21@gmail.com
+            <i data-lucide="copy" class="w-3 h-3 opacity-70"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Portrait Card -->
+      <div class="lg:col-span-4 flex justify-center lg:justify-end">
+        <div class="relative w-64 sm:w-72 glass-card rounded-2xl p-4 teal-ring">
+          <div class="relative aspect-square rounded-xl overflow-hidden bg-gradient-to-b from-teal-900/40 via-slate-900 to-slate-950 border border-white/10">
+            <img src="data:image/jpeg;base64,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" alt="Avinash Khadse" class="w-full h-full object-cover object-top" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#05090E]/80 via-transparent to-transparent"></div>
+            <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between text-[11px] font-mono">
+              <span class="px-2 py-0.5 rounded bg-slate-950/80 border border-teal-400/30 text-teal-300">.NET Core</span>
+              <span class="px-2 py-0.5 rounded bg-slate-950/80 border border-white/15 text-slate-200">4+ Yrs</span>
+            </div>
+          </div>
+          <div class="mt-3.5 space-y-2 text-center">
+            <div>
+              <p class="font-semibold text-white text-base">Avinash Khadse</p>
+              <p class="text-xs text-slate-400 font-mono">Software Engineer @ GammaStack</p>
+            </div>
+            <div class="pt-2 border-t border-white/10 flex items-center justify-center gap-2 text-[11px] font-mono text-slate-300">
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-white/10">C# / .NET</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-white/10">SQL Server</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-white/10">Docker</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMPACT STRIP -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-1">
+        <p class="text-2xl sm:text-3xl font-extrabold text-white font-mono">4+ <span class="text-teal-400">yrs</span></p>
+        <p class="text-xs sm:text-sm text-slate-400">Production .NET Backend & Microservices</p>
+      </div>
+      <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-1">
+        <p class="text-2xl sm:text-3xl font-extrabold text-teal-300 font-mono">~75%</p>
+        <p class="text-xs sm:text-sm text-slate-400">Faster 30M+ record pipeline (25m → 5m)</p>
+      </div>
+      <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-1">
+        <p class="text-2xl sm:text-3xl font-extrabold text-white font-mono">0 → 1</p>
+        <p class="text-xs sm:text-sm text-slate-400">Solo build: Global ERRP Portal (Cummins)</p>
+      </div>
+      <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-1">
+        <p class="text-2xl sm:text-3xl font-extrabold text-white font-mono">8+</p>
+        <p class="text-xs sm:text-sm text-slate-400">Supply chain, finance & real-time systems</p>
+      </div>
+    </section>
+
+    <!-- CASE STUDY 1: GAMMASTACK ARCHITECTURE -->
+    <section id="architecture" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="space-y-1.5">
+          <p class="text-xs font-mono uppercase tracking-widest text-teal-400">Case Study 01 · Distributed Architecture</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">High-Throughput 30M+ Record Pipeline</h2>
+          <p class="text-sm text-slate-400 max-w-2xl">Real-time iGaming & transactional backend at GammaStack Pvt. Ltd. — moving from slow sequential processing to parallelized ingestion with Redis, RabbitMQ, Dapper, and SignalR.</p>
+        </div>
+        <div class="inline-flex p-1 rounded-xl bg-slate-900 border border-white/10 shrink-0 self-start">
+          <button id="pipeBeforeBtn" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-mono text-slate-400 hover:text-slate-200 transition">Before (Sequential)</button>
+          <button id="pipeAfterBtn" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-mono tab-btn-active border border-transparent transition">After (Parallelized)</button>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-5">
+        <!-- Metrics Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+          <div class="rounded-xl bg-slate-950/70 border border-white/10 p-3.5">
+            <p class="text-xs text-slate-400 font-mono">Avg Batch Duration</p>
+            <p id="pipeDurationVal" class="text-2xl font-bold font-mono text-teal-300 mt-1">~5 min</p>
+            <p id="pipeDurationSub" class="text-[11px] text-emerald-400 mt-0.5">Peak load: 6–8 min</p>
+          </div>
+          <div class="rounded-xl bg-slate-950/70 border border-white/10 p-3.5">
+            <p class="text-xs text-slate-400 font-mono">Execution Strategy</p>
+            <p id="pipeStrategyVal" class="text-base sm:text-lg font-semibold text-white mt-1.5">Parallel + async/await</p>
+            <p id="pipeStrategySub" class="text-[11px] text-slate-400 mt-0.5">RabbitMQ queued workers</p>
+          </div>
+          <div class="rounded-xl bg-slate-950/70 border border-white/10 p-3.5">
+            <p class="text-xs text-slate-400 font-mono">Data Access & Push</p>
+            <p id="pipeAccessVal" class="text-base sm:text-lg font-semibold text-white mt-1.5">Redis + Dapper + SignalR</p>
+            <p id="pipeAccessSub" class="text-[11px] text-slate-400 mt-0.5">Docker on Linux servers</p>
+          </div>
+        </div>
+
+        <!-- SVG Pipeline Flow -->
+        <div class="rounded-xl bg-slate-950/80 border border-white/10 p-4 overflow-x-auto">
+          <svg viewBox="0 0 880 150" class="w-full min-w-[680px] h-auto" role="img" aria-label="Backend ingestion pipeline architecture diagram">
+            <!-- Connectors -->
+            <line id="conn1" x1="150" y1="75" x2="215" y2="75" stroke="#2DD4BF" stroke-width="2.5" class="pipe-line" />
+            <line id="conn2" x1="345" y1="75" x2="410" y2="75" stroke="#2DD4BF" stroke-width="2.5" class="pipe-line" />
+            <line id="conn3" x1="570" y1="75" x2="635" y2="75" stroke="#2DD4BF" stroke-width="2.5" class="pipe-line" />
+            <line id="conn4" x1="745" y1="75" x2="775" y2="75" stroke="#2DD4BF" stroke-width="2.5" class="pipe-line" />
+
+            <!-- Node 1: Source -->
+            <rect x="20" y="38" width="130" height="74" rx="12" fill="#0F172A" stroke="#334155" stroke-width="1.5" />
+            <text x="85" y="68" text-anchor="middle" fill="#F8FAFC" font-size="13" font-weight="600" font-family="Inter">Event Feed</text>
+            <text x="85" y="88" text-anchor="middle" fill="#94A3B8" font-size="10.5" font-family="JetBrains Mono">30M+ Records</text>
+
+            <!-- Node 2: Broker -->
+            <rect id="nodeBroker" x="215" y="38" width="130" height="74" rx="12" fill="#0D2228" stroke="#14B8A6" stroke-width="1.5" />
+            <text id="nodeBrokerTitle" x="280" y="68" text-anchor="middle" fill="#5EEAD4" font-size="13" font-weight="600" font-family="Inter">RabbitMQ</text>
+            <text id="nodeBrokerSub" x="280" y="88" text-anchor="middle" fill="#94A3B8" font-size="10.5" font-family="JetBrains Mono">Async Queues</text>
+
+            <!-- Node 3: Workers -->
+            <rect id="nodeWorker" x="410" y="30" width="160" height="90" rx="12" fill="#0D2228" stroke="#14B8A6" stroke-width="1.8" />
+            <text id="nodeWorkerTitle" x="490" y="62" text-anchor="middle" fill="#5EEAD4" font-size="13" font-weight="600" font-family="Inter">.NET Core Workers</text>
+            <text id="nodeWorkerSub" x="490" y="82" text-anchor="middle" fill="#E2E8F0" font-size="10.5" font-family="JetBrains Mono">Parallel + LINQ</text>
+            <text id="nodeWorkerSub2" x="490" y="100" text-anchor="middle" fill="#2DD4BF" font-size="10" font-family="JetBrains Mono">Redis Hot Cache</text>
+
+            <!-- Node 4: Storage -->
+            <rect x="635" y="38" width="110" height="74" rx="12" fill="#0F172A" stroke="#334155" stroke-width="1.5" />
+            <text x="690" y="68" text-anchor="middle" fill="#F8FAFC" font-size="13" font-weight="600" font-family="Inter">SQL Server</text>
+            <text id="nodeDbSub" x="690" y="88" text-anchor="middle" fill="#94A3B8" font-size="10.5" font-family="JetBrains Mono">Dapper Bulk</text>
+
+            <!-- Node 5: Live Push -->
+            <rect id="nodePush" x="775" y="38" width="88" height="74" rx="12" fill="#0D2228" stroke="#14B8A6" stroke-width="1.5" />
+            <text x="819" y="68" text-anchor="middle" fill="#5EEAD4" font-size="12.5" font-weight="600" font-family="Inter">SignalR</text>
+            <text x="819" y="88" text-anchor="middle" fill="#94A3B8" font-size="10" font-family="JetBrains Mono">WebSockets</text>
+          </svg>
+        </div>
+
+        <p id="pipeCaption" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          <span class="text-teal-300 font-semibold">Result:</span> Moving heavy batch reads to Dapper, introducing Redis caching for repeated lookups, decoupling bursts with RabbitMQ, and running parallel <code class="font-mono text-xs bg-slate-900 px-1.5 py-0.5 rounded text-teal-200">async/await</code> tasks cut end-to-end processing from 20–30 minutes down to ~5 minutes (6–8 minutes at peak).
+        </p>
+      </div>
+    </section>
+
+    <!-- CASE STUDY 2: SANITIZED INTERACTIVE ERRP DEMO -->
+    <section id="errp-demo" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="space-y-1.5">
+          <p class="text-xs font-mono uppercase tracking-widest text-teal-400">Case Study 02 · Interactive Sanitized Preview</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Employee Requisition Request Portal (ERRP)</h2>
+          <p class="text-sm text-slate-400 max-w-2xl">Solo 0-to-1 enterprise build at Cummins Technologies. To protect confidentiality, this live preview uses <span class="text-slate-200 font-medium">100% synthetic demo data</span> with zero company logos, real names, phone numbers, or internal URLs.</p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-[11px] font-mono text-amber-300 self-start">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Sanitized Demo Mode
+        </span>
+      </div>
+
+      <!-- Mini Portal App Shell -->
+      <div class="glass-card rounded-2xl overflow-hidden border border-white/15">
+        <!-- App Topbar -->
+        <div class="bg-slate-950/90 border-b border-white/10 px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="h-7 w-7 rounded-md bg-teal-500/20 border border-teal-400/40 flex items-center justify-center">
+              <i data-lucide="hard-hat" class="w-4 h-4 text-teal-300"></i>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-white leading-none">ERRP — Interactive Demo</p>
+              <p class="text-[11px] font-mono text-slate-400 mt-0.5">C# · .NET · SQL Server · Role-Based OTP Flow</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-mono text-slate-400">Role:</span>
+            <div class="inline-flex p-0.5 rounded-lg bg-slate-900 border border-white/10">
+              <button id="roleEmpBtn" type="button" class="px-2.5 py-1 rounded-md text-xs font-medium tab-btn-active border border-transparent transition">Employee</button>
+              <button id="roleAdminBtn" type="button" class="px-2.5 py-1 rounded-md text-xs font-medium text-slate-400 hover:text-white transition">Admin</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Portal Tabs -->
+        <div class="bg-slate-900/50 border-b border-white/10 px-4 sm:px-5 flex items-center gap-2 overflow-x-auto">
+          <button id="tabRaise" type="button" class="errp-tab py-3 px-3 text-xs sm:text-sm font-medium border-b-2 border-teal-400 text-teal-300 whitespace-nowrap">Raise Request</button>
+          <button id="tabPending" type="button" class="errp-tab py-3 px-3 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap">Pending Requests (<span id="pendingCount">0</span>)</button>
+          <button id="tabReport" type="button" class="errp-tab py-3 px-3 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap">Inventory Report</button>
+        </div>
+
+        <!-- Portal Body -->
+        <div class="p-4 sm:p-6">
+          <!-- Tab 1: Raise Request -->
+          <div id="viewRaise" class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+            <form id="errpForm" class="lg:col-span-3 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="reqType" class="block text-xs font-mono text-slate-400 mb-1.5">Request Category</label>
+                  <select id="reqType" class="w-full rounded-xl bg-slate-950 border border-white/15 px-3 py-2 text-sm text-white focus:outline-none focus:border-teal-400">
+                    <option value="PPE">Permanent PPE</option>
+                    <option value="Uniform">Uniform Request</option>
+                    <option value="TempPPE">Temporary / Visitor PPE</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="reqEmpId" class="block text-xs font-mono text-slate-400 mb-1.5">Demo ID (Synthetic)</label>
+                  <input id="reqEmpId" type="text" value="EMP-1042" required class="w-full rounded-xl bg-slate-950 border border-white/15 px-3 py-2 text-sm text-white font-mono focus:outline-none focus:border-teal-400" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="reqName" class="block text-xs font-mono text-slate-400 mb-1.5">Employee / Visitor Name</label>
+                  <input id="reqName" type="text" value="Demo Employee A" required class="w-full rounded-xl bg-slate-950 border border-white/15 px-3 py-2 text-sm text-white focus:outline-none focus:border-teal-400" />
+                </div>
+                <div id="genderFieldWrap" class="hidden">
+                  <label for="reqGender" class="block text-xs font-mono text-slate-400 mb-1.5">Uniform Fit</label>
+                  <select id="reqGender" class="w-full rounded-xl bg-slate-950 border border-white/15 px-3 py-2 text-sm text-white focus:outline-none focus:border-teal-400">
+                    <option value="Male">Male (Shirt / T-Shirt / Trouser)</option>
+                    <option value="Female">Female (Kurti / Shirt / Leggings)</option>
+                  </select>
+                </div>
+                <div id="sizeFieldWrap">
+                  <label for="reqShoeSize" class="block text-xs font-mono text-slate-400 mb-1.5">Shoe / Apparel Size</label>
+                  <select id="reqShoeSize" class="w-full rounded-xl bg-slate-950 border border-white/15 px-3 py-2 text-sm text-white focus:outline-none focus:border-teal-400">
+                    <option value="N/A">N/A</option>
+                    <option value="7">7 / S</option>
+                    <option value="8" selected>8 / M</option>
+                    <option value="9">9 / L</option>
+                    <option value="10">10 / XL</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <p class="text-xs font-mono text-slate-400 mb-2">Select Items</p>
+                <div id="itemCheckboxes" class="flex flex-wrap gap-2.5"></div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <button type="submit" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-teal-400 text-slate-950 font-semibold text-sm hover:bg-teal-300 transition">
+                  <i data-lucide="send" class="w-4 h-4"></i> Submit & Generate OTP
+                </button>
+                <span id="formStatusMsg" class="text-xs font-mono text-teal-300"></span>
+              </div>
+            </form>
+
+            <div class="lg:col-span-2 rounded-xl bg-slate-950/75 border border-white/10 p-4 space-y-3">
+              <p class="text-xs font-mono uppercase tracking-wider text-teal-400">Key Engineering Highlights</p>
+              <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300">
+                <li class="flex gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-teal-400 shrink-0 mt-0.5"></i><span>Dynamic item matrix adapting to PPE, Uniform (Male/Female), and Visitor flows.</span></li>
+                <li class="flex gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-teal-400 shrink-0 mt-0.5"></i><span>Automated 6-digit OTP verification required during physical handover.</span></li>
+                <li class="flex gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-teal-400 shrink-0 mt-0.5"></i><span>Role-based authorization: switch to <strong class="text-white">Admin</strong> to unlock Inventory Reports & Handover controls.</span></li>
+                <li class="flex gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-teal-400 shrink-0 mt-0.5"></i><span>Optimized SQL Server stored procedures, indexing & UDFs for fast lookup.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Tab 2: Pending Requests -->
+          <div id="viewPending" class="hidden space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p class="text-xs font-mono text-slate-400">Showing synthetic records. Switch to <span class="text-teal-300">Admin</span> role to test Handover verification.</p>
+              <span id="roleBanner" class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-slate-800 text-slate-300">Viewing as: Employee</span>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-white/10">
+              <table class="w-full text-left text-xs sm:text-sm">
+                <thead class="bg-slate-950/90 text-slate-400 font-mono text-[11px] uppercase">
+                  <tr>
+                    <th class="px-3.5 py-3">ID</th>
+                    <th class="px-3.5 py-3">Demo User</th>
+                    <th class="px-3.5 py-3">Type</th>
+                    <th class="px-3.5 py-3">Items</th>
+                    <th class="px-3.5 py-3">Size</th>
+                    <th class="px-3.5 py-3">OTP</th>
+                    <th class="px-3.5 py-3">Status</th>
+                    <th class="px-3.5 py-3 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="errpTableBody" class="divide-y divide-white/10 bg-slate-900/30"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tab 3: Inventory Report -->
+          <div id="viewReport" class="hidden">
+            <!-- Access Denied for Employee -->
+            <div id="reportDenied" class="rounded-xl bg-rose-950/25 border border-rose-500/30 p-8 text-center space-y-3">
+              <div class="h-12 w-12 rounded-full bg-rose-500/15 border border-rose-400/30 flex items-center justify-center mx-auto">
+                <i data-lucide="shield-alert" class="w-6 h-6 text-rose-400"></i>
+              </div>
+              <h3 class="text-lg font-bold text-white">Access Denied</h3>
+              <p class="text-sm text-slate-300 max-w-md mx-auto">The <code class="font-mono text-xs bg-slate-900 px-1.5 py-0.5 rounded">/Home/Report</code> route is restricted to <strong class="text-white">Admin</strong> accounts. Switch the role toggle in the top right to preview the live stock analytics chart.</p>
+              <button id="switchAdminFromDenied" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-teal-400 text-slate-950 font-semibold text-xs hover:bg-teal-300 transition">Switch to Admin View</button>
+            </div>
+
+            <!-- Unlocked Chart for Admin -->
+            <div id="reportChartWrap" class="hidden space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-sm sm:text-base font-semibold text-white">Inventory Analytics — Current vs. Previous Stock (Demo Data)</h3>
+                  <p class="text-xs text-slate-400">Synthetic counts mirroring the real-time stock comparison dashboard built for ERRP.</p>
+                </div>
+                <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-teal-500/15 border border-teal-400/30 text-teal-300">Admin Authorized</span>
+              </div>
+              <div class="relative h-72 w-full rounded-xl bg-slate-950/75 border border-white/10 p-3 sm:p-4">
+                <canvas id="stockChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE TIMELINE -->
+    <section id="experience" class="space-y-6">
+      <div class="space-y-1.5">
+        <p class="text-xs font-mono uppercase tracking-widest text-teal-400">Career Track</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Work Experience</h2>
+      </div>
+
+      <div class="space-y-4">
+        <article class="glass-card rounded-2xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-bold text-white">Software Engineer · <span class="text-teal-300">GammaStack Pvt. Ltd.</span></h3>
+              <p class="text-xs font-mono text-slate-400 mt-0.5">iGaming & Real-Time Transactional Platforms</p>
+            </div>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-teal-500/15 border border-teal-400/30 text-teal-300">Apr 2025 – Present</span>
+          </div>
+          <ul class="mt-4 space-y-2 text-sm text-slate-300">
+            <li>• Built microservices and REST APIs using C#, .NET Core, EF, Dapper, SQL Server, and Docker on Linux servers.</li>
+            <li>• Optimized a 30M+ record ingestion pipeline using parallel processing, <code class="font-mono text-xs text-teal-200">async/await</code>, Redis caching, and RabbitMQ (~75% faster: 20–30 min → ~5 min).</li>
+            <li>• Implemented low-latency real-time updates with SignalR and WebSockets.</li>
+          </ul>
+        </article>
+
+        <article class="glass-card rounded-2xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-bold text-white">Senior Software Engineer · <span class="text-teal-300">Cummins Technologies Pvt. Ltd.</span></h3>
+              <p class="text-xs font-mono text-slate-400 mt-0.5">Global Enterprise Manufacturing & Supply Chain</p>
+            </div>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-slate-800 border border-white/10 text-slate-300">Feb 2024 – Mar 2025</span>
+          </div>
+          <ul class="mt-4 space-y-2 text-sm text-slate-300">
+            <li>• Sole developer on the global ERRP (Employee Requisition Request Portal) from architecture to production rollout, plus 8+ supply chain and finance apps.</li>
+            <li>• Tuned SQL Server performance through stored procedures, indexing, user-defined functions, and query optimization across C#, .NET, WebForms, and LINQ codebases.</li>
+          </ul>
+        </article>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <article class="glass-card rounded-2xl p-5">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <h3 class="text-base font-bold text-white">Senior Software Engineer · <span class="text-teal-300">Invatu Technologies</span></h3>
+              <span class="text-[11px] font-mono text-slate-400">Nov 2023 – Feb 2024</span>
+            </div>
+            <p class="mt-3 text-sm text-slate-300">Developed .NET MVC & MySQL modules for a cryptocurrency platform and client apps, working with IIS deployment, jQuery, and Azure Service Bus (basic).</p>
+          </article>
+
+          <article class="glass-card rounded-2xl p-5">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <h3 class="text-base font-bold text-white">Graduate Trainee .NET Developer · <span class="text-teal-300">Synechron</span></h3>
+              <span class="text-[11px] font-mono text-slate-400">Nov 2022 – Nov 2023</span>
+            </div>
+            <p class="mt-3 text-sm text-slate-300">Built Awards & Achievements and Employee Anniversary modules using ASP.NET Core, C#, Angular, LINQ, <code class="font-mono text-xs text-teal-200">async/await</code>, and SQL Server.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HONEST TECH STACK -->
+    <section id="stack" class="space-y-6">
+      <div class="space-y-1.5">
+        <p class="text-xs font-mono uppercase tracking-widest text-teal-400">Verified Skills</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Technical Stack</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center gap-2 text-teal-300 font-semibold text-sm"><i data-lucide="cpu" class="w-4 h-4"></i> Backend & APIs</div>
+          <div class="flex flex-wrap gap-1.5 text-xs font-mono">
+            <span class="px-2 py-1 rounded-md bg-slate-900 border border-white/10 text-slate-200">C#</span>
+            <span class="px-2 py-1 rounded-md bg-slate-900 border border-white/10 text-slate-200">.NET Core</span>
+            <span class="px-2 py-1 rounded-md bg-slate-900 border border-white/10 text-slate-200">ASP.NET Web API</span>
+            <span class="px-2 py-1 rounded-md bg-slate-900 border border-white/10 text-slate-200">.NET MVC</span>
+            <span class="px-2 py-1 rounded-md bg-slate-900 border border-white/10 text-slate-200">WebForms</span>
+            <span class="px-2 py-1 rounded-md bg-slate-900 border border-white/10 text-slate-200">Microservices</span>
+            <span class="px-2 py-1 rounded-md bg-slate-900 border border-white/10 text-slate-200">LINQ</span>
+            <span class="px-2 py-1 rounded-md bg-slate-900 border border-white/10 text-slate-200">async/await</span>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center gap-2 text-teal-300 font-semibold text-sm"><i data-lucide="database" class="w-4 h-4"></i> Data & ORMs</div>
+          <div class="flex flex-wrap gap-1.5 text-xs font-mono">
+            <span class="px-2 py-1 rounded-md bg-slate-900 border border-white/10 text-slate-200">SQL Server</span>
+            <span class="px-2 py-1 rounded-md bg-slate-900 border border-white/10 text-slate-200">MySQL</span>
+            <span class="px-2 py-1 rounded-md bg-slate-900 border border-white/10 text-slate-200">Entity Framework</span>
+            <span class="px-2 py-1 rounded-md bg-slate-900 border border-white/10 text-slate-200">Dapper</span>
+            <span class="px-2 py-1 rounded-md bg-slate-900 border border-white/10 text-slate-200">ADO.NET</span>
+            <span class="px-2 py-1 rounded-md bg-slate-900 border border-white/10 text-slate-200">Stored Procs</span>
+            <span class="px-2 py-1 rounded-md bg-slate-900 border border-white/10 text-slate-200">Indexing</span>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center gap-2 text-teal-300 font-semibold text-sm"><i data-lucide="zap" class="w-4 h-4"></i> Real-Time & Messaging</div>
+          <div class="flex flex-wrap gap-1.5 text-xs font-mono">
+            <span class="px-2 py-1 rounded-md bg-slate-900 border border-white/10 text-slate-200">SignalR</span>
+            <span class="px-2 py-1 rounded-md bg-slate-900 border border-white/10 text-slate-200">WebSockets</span>
+            <span class="px-2 py-1 rounded-md bg-slate-900 border border-white/10 text-slate-200">Redis</span>
+            <span class="px-2 py-1 rounded-md bg-slate-900 border border-white/10 text-slate-200">RabbitMQ</span>
+            <span class="px-2 py-1 rounded-md bg-slate-900 border border-white/10 text-slate-300">Azure Service Bus (basic)</span>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center gap-2 text-teal-300 font-semibold text-sm"><i data-lucide="server" class="w-4 h-4"></i> Hosting & Frontend</div>
+          <div class="flex flex-wrap gap-1.5 text-xs font-mono">
+            <span class="px-2 py-1 rounded-md bg-slate-900 border border-white/10 text-slate-200">Docker (Linux)</span>
+            <span class="px-2 py-1 rounded-md bg-slate-900 border border-white/10 text-slate-200">IIS Hosting</span>
+            <span class="px-2 py-1 rounded-md bg-slate-900 border border-white/10 text-slate-200">Angular</span>
+            <span class="px-2 py-1 rounded-md bg-slate-900 border border-white/10 text-slate-200">jQuery</span>
+            <span class="px-2 py-1 rounded-md bg-slate-900 border border-white/10 text-slate-200">HTML / CSS / JS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CURATED PUBLIC GITHUB REPOSITORIES -->
+    <section id="projects" class="space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div class="space-y-1.5">
+          <p class="text-xs font-mono uppercase tracking-widest text-teal-400">Public Code & Demos</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Selected GitHub Repositories</h2>
+          <p class="text-sm text-slate-400 max-w-2xl">Six selected public .NET repositories (including two sanitized reference demos) — concise, accurate, and open for code review.</p>
+        </div>
+        <a href="https://github.com/avinashkhadse?tab=repositories" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-teal-300 hover:text-teal-200 inline-flex items-center gap-1 shrink-0">
+          View All Public Repos <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- 1. StructuredLogExplorer (Sanitized Demo) -->
+        <article class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 border-teal-400/25">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-teal-500/15 border border-teal-400/35 text-teal-300">Featured · .NET 8</span>
+              <span class="text-[11px] font-mono text-slate-400">main · dev</span>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-white">StructuredLogExplorer</h3>
+              <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+                Log search web application and core library scanning <code class="font-mono text-xs text-teal-200">.txt</code> and <code class="font-mono text-xs text-teal-200">.log</code> files using parallel processing, <code class="font-mono text-xs text-teal-200">IAsyncEnumerable</code> streaming, and <code class="font-mono text-xs text-teal-200">CancellationToken</code> support.
+              </p>
+              <p class="text-[11px] text-slate-400 mt-2 font-mono">Run with Multiple startup projects in Visual Studio.</p>
+            </div>
+          </div>
+          <div class="space-y-3 pt-2 border-t border-white/10">
+            <div class="flex flex-wrap gap-1.5 text-[11px] font-mono">
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-white/10 text-slate-200">.NET 8</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-white/10 text-slate-200">ASP.NET Core MVC / API</span>
+            </div>
+            <a href="https://github.com/avinashkhadse/StructuredLogExplorer" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-mono text-teal-300 hover:text-teal-200 transition">
+              <i data-lucide="github" class="w-3.5 h-3.5"></i> Source Repository <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- 2. RiskFormulaWebFormsDemo (Sanitized Reference) -->
+        <article class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 border-teal-400/25">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-teal-500/15 border border-teal-400/35 text-teal-300">Legacy · WebForms</span>
+              <span class="text-[11px] font-mono text-slate-400">main · dev</span>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-white">RiskFormulaWebFormsDemo</h3>
+              <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+                Legacy WebForms odds and percentage risk-formula calculator featuring <code class="font-mono text-xs text-teal-200">ApplyPercentage</code> and Decimal/American odds conversion.
+              </p>
+              <p class="text-[11px] text-slate-400 mt-2 font-mono">Requires NuGet restore (packages.config) &amp; local VS/MSBuild.</p>
+            </div>
+          </div>
+          <div class="space-y-3 pt-2 border-t border-white/10">
+            <div class="flex flex-wrap gap-1.5 text-[11px] font-mono">
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-white/10 text-slate-200">.NET Framework 4.7.2</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-white/10 text-slate-200">WebForms</span>
+            </div>
+            <a href="https://github.com/avinashkhadse/RiskFormulaWebFormsDemo" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-mono text-teal-300 hover:text-teal-200 transition">
+              <i data-lucide="github" class="w-3.5 h-3.5"></i> Source Repository <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- 3. StoreSystem (Pinned) -->
+        <article class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-teal-500/10 border border-teal-400/30 text-teal-300">Inventory API · .NET 6</span>
+              <span class="text-[11px] font-mono text-slate-400">EF Core · JWT</span>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-white">StoreSystem</h3>
+              <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+                ASP.NET Core 6 Web API for mobile store inventory, sales, bulk imports, and financial reporting with EF Core and JWT authentication.
+              </p>
+            </div>
+          </div>
+          <div class="space-y-3 pt-2 border-t border-white/10">
+            <div class="flex flex-wrap gap-1.5 text-[11px] font-mono">
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-white/10 text-slate-200">ASP.NET Core 6</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-white/10 text-slate-200">EF Core</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-white/10 text-slate-200">JWT</span>
+            </div>
+            <a href="https://github.com/avinashkhadse/StoreSystem" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-mono text-teal-300 hover:text-teal-200 transition">
+              <i data-lucide="github" class="w-3.5 h-3.5"></i> Source Repository <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- 4. DatingApp (Pinned) -->
+        <article class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-teal-500/10 border border-teal-400/30 text-teal-300">Backend API · .NET 7</span>
+              <span class="text-[11px] font-mono text-slate-400">EF Core · SQLite</span>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-white">DatingApp</h3>
+              <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+                ASP.NET Core 7 Web API backend for a dating application built with Entity Framework Core and SQLite.
+              </p>
+            </div>
+          </div>
+          <div class="space-y-3 pt-2 border-t border-white/10">
+            <div class="flex flex-wrap gap-1.5 text-[11px] font-mono">
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-white/10 text-slate-200">ASP.NET Core 7</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-white/10 text-slate-200">EF Core</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-white/10 text-slate-200">SQLite</span>
+            </div>
+            <a href="https://github.com/avinashkhadse/DatingApp" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-mono text-teal-300 hover:text-teal-200 transition">
+              <i data-lucide="github" class="w-3.5 h-3.5"></i> Source Repository <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- 5. TreeNodeMVC (Pinned) -->
+        <article class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-teal-500/10 border border-teal-400/30 text-teal-300">Tree UI · MVC 5</span>
+              <span class="text-[11px] font-mono text-slate-400">EF 6 · SQL</span>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-white">TreeNodeMVC</h3>
+              <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+                ASP.NET MVC 5 application rendering hierarchical tree views with Entity Framework 6, SQL Server, and jQuery jsTree.
+              </p>
+            </div>
+          </div>
+          <div class="space-y-3 pt-2 border-t border-white/10">
+            <div class="flex flex-wrap gap-1.5 text-[11px] font-mono">
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-white/10 text-slate-200">MVC 5</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-white/10 text-slate-200">EF 6</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-white/10 text-slate-200">SQL Server</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-white/10 text-slate-200">jsTree</span>
+            </div>
+            <a href="https://github.com/avinashkhadse/TreeNodeMVC" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-mono text-teal-300 hover:text-teal-200 transition">
+              <i data-lucide="github" class="w-3.5 h-3.5"></i> Source Repository <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- 6. C-Interview (Pinned) -->
+        <article class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-teal-500/10 border border-teal-400/30 text-teal-300">Design Pattern · C#</span>
+              <span class="text-[11px] font-mono text-slate-400">.NET 4.7.2</span>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-white">C-Interview</h3>
+              <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+                C# .NET Framework 4.7.2 console app demonstrating the Composite design pattern for async file and console logging.
+              </p>
+            </div>
+          </div>
+          <div class="space-y-3 pt-2 border-t border-white/10">
+            <div class="flex flex-wrap gap-1.5 text-[11px] font-mono">
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-white/10 text-slate-200">.NET Framework 4.7.2</span>
+              <span class="px-2 py-0.5 rounded bg-slate-900 border border-white/10 text-slate-200">Composite Pattern</span>
+            </div>
+            <a href="https://github.com/avinashkhadse/C-Interview" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-mono text-teal-300 hover:text-teal-200 transition">
+              <i data-lucide="github" class="w-3.5 h-3.5"></i> Source Repository <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/10 pt-8 pb-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 font-mono">
+      <p>© 2026 Avinash Khadse · Backend Architecture Portfolio · India & Global</p>
+      <div class="flex items-center gap-4">
+        <button id="footerCopyEmail" type="button" class="hover:text-teal-300 transition">avinashkhadse21@gmail.com</button>
+        <a href="https://github.com/avinashkhadse" target="_blank" rel="noopener noreferrer" class="hover:text-teal-300 transition">GitHub</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- In-Page Modal (Resume / LinkedIn Preview) -->
+  <div id="infoModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="glass-card rounded-2xl max-w-lg w-full p-6 space-y-4 border border-teal-400/30">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <p id="modalKicker" class="text-[11px] font-mono uppercase tracking-wider text-teal-400"></p>
+          <h3 id="modalTitle" class="text-xl font-bold text-white mt-0.5"></h3>
+        </div>
+        <button id="closeModalBtn" type="button" class="p-1.5 rounded-lg bg-slate-900 border border-white/10 text-slate-400 hover:text-white transition" aria-label="Close modal">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="modalBody" class="text-sm text-slate-300 space-y-3 leading-relaxed"></div>
+      <div class="flex justify-end pt-2">
+        <button id="modalDoneBtn" type="button" class="px-4 py-2 rounded-xl bg-teal-400 text-slate-950 font-semibold text-xs hover:bg-teal-300 transition">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 border border-teal-400/40 text-xs font-mono text-teal-200 shadow-xl"></div>
+
+  <script>
+    // Init Lucide Icons
+    if (window.lucide) { lucide.createIcons(); }
+
+    // Toast helper
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    // Live IST Clock
+    function updateClock() {
+      const el = document.getElementById('liveClock');
+      if (!el) return;
+      try {
+        const now = new Date();
+        const ist = now.toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: true });
+        el.textContent = `IST ${ist}`;
+      } catch (e) {
+        el.textContent = 'IST Active';
+      }
+    }
+    updateClock();
+    setInterval(updateClock, 30000);
+
+    // Copy Email (with fallback)
+    function copyEmail() {
+      const email = 'avinashkhadse21@gmail.com';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(() => showToast('Email copied: ' + email)).catch(() => fallbackCopy(email));
+      } else {
+        fallbackCopy(email);
+      }
+    }
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('Email copied: ' + text); } catch (e) { showToast(text); }
+      document.body.removeChild(ta);
+    }
+    document.getElementById('copyEmailBtn').addEventListener('click', copyEmail);
+    document.getElementById('footerCopyEmail').addEventListener('click', copyEmail);
+
+    // Global vs India Mode Switcher
+    const modeGlobalBtn = document.getElementById('modeGlobalBtn');
+    const modeIndiaBtn = document.getElementById('modeIndiaBtn');
+    const globalResumeBtn = document.getElementById('globalResumeBtn');
+    const indiaCvBtn = document.getElementById('indiaCvBtn');
+    const availabilityBadge = document.getElementById('availabilityBadge');
+    const locationLine = document.getElementById('locationLine');
+    const heroSubtitle = document.getElementById('heroSubtitle');
+
+    function setRegionMode(mode) {
+      if (mode === 'global') {
+        modeGlobalBtn.classList.add('tab-btn-active');
+        modeGlobalBtn.classList.remove('text-slate-400');
+        modeIndiaBtn.classList.remove('tab-btn-active');
+        modeIndiaBtn.classList.add('text-slate-400');
+        availabilityBadge.textContent = 'Open to Global Remote & Relocation · UK / EU / UAE Overlap';
+        locationLine.textContent = 'Jalna, India · UK / EU / UAE Overlap';
+        heroSubtitle.innerHTML = '4+ years building high-throughput transactional backends, real-time systems (<span class="text-slate-100 font-medium">SignalR, Redis, RabbitMQ</span>), and enterprise platforms with <span class="text-slate-100 font-medium">C#, .NET Core, and SQL Server</span>. Optimized a 30M+ record ingestion pipeline by ~75%.';
+        globalResumeBtn.className = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-teal-400 text-slate-950 font-semibold text-sm hover:bg-teal-300 transition focus-ring';
+        indiaCvBtn.className = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-slate-100 font-medium text-sm hover:border-teal-400/50 hover:text-teal-200 transition';
+        showToast('Switched to Global (1-Page Resume) view');
+      } else {
+        modeIndiaBtn.classList.add('tab-btn-active');
+        modeIndiaBtn.classList.remove('text-slate-400');
+        modeGlobalBtn.classList.remove('tab-btn-active');
+        modeGlobalBtn.classList.add('text-slate-400');
+        availabilityBadge.textContent = 'Open to India Opportunities · Remote / Hybrid / Onsite';
+        locationLine.textContent = 'Jalna, Maharashtra · Pune / Bengaluru / Hyderabad / Remote';
+        heroSubtitle.innerHTML = '4+ years experience across <span class="text-slate-100 font-medium">GammaStack, Cummins, Invatu & Synechron</span> delivering .NET Core APIs, Microservices, WebForms/MVC enterprise systems, and SQL Server optimization — including a solo 0-to-1 global ERRP portal build and a ~75% faster 30M+ record pipeline.';
+        indiaCvBtn.className = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-teal-400 text-slate-950 font-semibold text-sm hover:bg-teal-300 transition focus-ring';
+        globalResumeBtn.className = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-slate-100 font-medium text-sm hover:border-teal-400/50 hover:text-teal-200 transition';
+        showToast('Switched to India (Detailed CV) view');
+      }
+    }
+    modeGlobalBtn.addEventListener('click', () => setRegionMode('global'));
+    modeIndiaBtn.addEventListener('click', () => setRegionMode('india'));
+
+    // Modal logic (Resume / LinkedIn)
+    const modal = document.getElementById('infoModal');
+    function openModal(kicker, title, htmlBody) {
+      document.getElementById('modalKicker').textContent = kicker;
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = htmlBody;
+      modal.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+    function closeModal() { modal.classList.add('hidden'); }
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    document.getElementById('modalDoneBtn').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+    globalResumeBtn.addEventListener('click', () => {
+      openModal(
+        'International / Outside India',
+        'Global Resume (1-Page PDF)',
+        `<p>Crisp 1-page format tailored for international remote, hybrid, and relocation roles (UK, EU, UAE time-zone overlap).</p>
+         <ul class="text-xs text-slate-300 space-y-1.5 rounded-xl bg-slate-950/75 border border-white/10 p-3.5">
+           <li>• <strong class="text-white">GammaStack:</strong> Microservices, Redis, RabbitMQ, SignalR, 30M+ pipeline (~75% faster)</li>
+           <li>• <strong class="text-white">Cummins:</strong> Solo 0→1 ERRP portal + 8+ enterprise apps, SQL Server tuning</li>
+           <li>• <strong class="text-white">Invatu & Synechron:</strong> .NET MVC, ASP.NET Core, Angular, MySQL, IIS</li>
+         </ul>
+         <div class="pt-1 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-950 border border-teal-400/25 p-3">
+           <span class="font-mono text-[11px] text-slate-400">assets/Avinash_Khadse_DotNet_Resume.pdf</span>
+           <a href="./assets/Avinash_Khadse_DotNet_Resume.pdf" download class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-400 text-slate-950 font-semibold text-xs hover:bg-teal-300 transition">Download PDF</a>
+         </div>`
+      );
+    });
+    indiaCvBtn.addEventListener('click', () => {
+      openModal(
+        'India Roles & Enterprise Portals',
+        'Detailed CV (2-Page PDF)',
+        `<p>Full 2-page project and technical breakdown suited for Indian product companies, MNCs, and hiring portals.</p>
+         <ul class="text-xs text-slate-300 space-y-1.5 rounded-xl bg-slate-950/75 border border-white/10 p-3.5">
+           <li>• <strong class="text-white">Experience:</strong> 4+ years across GammaStack, Cummins, Invatu & Synechron</li>
+           <li>• <strong class="text-white">Core Stack:</strong> C#, .NET Core, Web API, MVC, WebForms, EF, Dapper, SQL Server</li>
+           <li>• <strong class="text-white">Real-Time & Hosting:</strong> SignalR, WebSockets, Redis, RabbitMQ, Docker (Linux), IIS</li>
+         </ul>
+         <div class="pt-1 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-950 border border-teal-400/25 p-3">
+           <span class="font-mono text-[11px] text-slate-400">assets/Avinash_Khadse_DotNet_CV.pdf</span>
+           <a href="./assets/Avinash_Khadse_DotNet_CV.pdf" download class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-400 text-slate-950 font-semibold text-xs hover:bg-teal-300 transition">Download PDF</a>
+         </div>`
+      );
+    });
+
+
+    // GammaStack Pipeline Interactive Toggle
+    const pipeBeforeBtn = document.getElementById('pipeBeforeBtn');
+    const pipeAfterBtn = document.getElementById('pipeAfterBtn');
+    function setPipelineMode(mode) {
+      const lines = ['conn1', 'conn2', 'conn3', 'conn4'].map(id => document.getElementById(id));
+      const isBefore = mode === 'before';
+      pipeBeforeBtn.className = isBefore ? 'px-3.5 py-1.5 rounded-lg text-xs font-mono bg-amber-500/20 text-amber-300 border border-amber-400/40 transition' : 'px-3.5 py-1.5 rounded-lg text-xs font-mono text-slate-400 hover:text-slate-200 transition';
+      pipeAfterBtn.className = !isBefore ? 'px-3.5 py-1.5 rounded-lg text-xs font-mono tab-btn-active border border-transparent transition' : 'px-3.5 py-1.5 rounded-lg text-xs font-mono text-slate-400 hover:text-slate-200 transition';
+
+      lines.forEach(l => {
+        if (isBefore) {
+          l.classList.add('slow');
+          l.setAttribute('stroke', '#F59E0B');
+        } else {
+          l.classList.remove('slow');
+          l.setAttribute('stroke', '#2DD4BF');
+        }
+      });
+
+      document.getElementById('pipeDurationVal').textContent = isBefore ? '20–30 min' : '~5 min';
+      document.getElementById('pipeDurationVal').className = isBefore ? 'text-2xl font-bold font-mono text-amber-300 mt-1' : 'text-2xl font-bold font-mono text-teal-300 mt-1';
+      document.getElementById('pipeDurationSub').textContent = isBefore ? 'High latency under spikes' : 'Peak load: 6–8 min (~75% faster)';
+      document.getElementById('pipeDurationSub').className = isBefore ? 'text-[11px] text-amber-400 mt-0.5' : 'text-[11px] text-emerald-400 mt-0.5';
+      document.getElementById('pipeStrategyVal').textContent = isBefore ? 'Sequential Batch Loop' : 'Parallel + async/await';
+      document.getElementById('pipeStrategySub').textContent = isBefore ? 'Single-threaded bottleneck' : 'RabbitMQ queued workers';
+      document.getElementById('pipeAccessVal').textContent = isBefore ? 'Direct DB Reads/Writes' : 'Redis + Dapper + SignalR';
+      document.getElementById('pipeAccessSub').textContent = isBefore ? 'Repeated lookup pressure' : 'Docker on Linux servers';
+      document.getElementById('nodeBrokerTitle').textContent = isBefore ? 'Direct Sync' : 'RabbitMQ';
+      document.getElementById('nodeBrokerSub').textContent = isBefore ? 'Blocking Calls' : 'Async Queues';
+      document.getElementById('nodeWorkerSub').textContent = isBefore ? 'Sequential Loop' : 'Parallel + LINQ';
+      document.getElementById('nodeWorkerSub2').textContent = isBefore ? 'No Caching' : 'Redis Hot Cache';
+      document.getElementById('nodeDbSub').textContent = isBefore ? 'Row-by-Row' : 'Dapper Bulk';
+      document.getElementById('pipeCaption').innerHTML = isBefore
+        ? '<span class="text-amber-300 font-semibold">Bottleneck:</span> Processing 30M+ records sequentially caused blocking reads, repeated database lookups, and 20–30 minute completion windows during traffic bursts.'
+        : '<span class="text-teal-300 font-semibold">Result:</span> Moving heavy batch reads to Dapper, introducing Redis caching for repeated lookups, decoupling bursts with RabbitMQ, and running parallel <code class="font-mono text-xs bg-slate-900 px-1.5 py-0.5 rounded text-teal-200">async/await</code> tasks cut end-to-end processing from 20–30 minutes down to ~5 minutes (6–8 minutes at peak).';
+    }
+    pipeBeforeBtn.addEventListener('click', () => setPipelineMode('before'));
+    pipeAfterBtn.addEventListener('click', () => setPipelineMode('after'));
+
+    // =====================================================
+    // SANITIZED INTERACTIVE ERRP DEMO (100% DUMMY DATA)
+    // =====================================================
+    let errpRole = 'employee';
+    let stockChartInstance = null;
+    let errpRequests = [
+      { id: 101, empId: 'EMP-1042', name: 'Demo Employee A', type: 'PPE', items: 'Goggle, Shoes', size: '8', otp: '482913', status: 'Pending' },
+      { id: 102, empId: 'EMP-2081', name: 'Demo Employee B', type: 'Uniform', items: 'Shirt, Trouser', size: 'M', otp: '719204', status: 'Collected' },
+      { id: 103, empId: 'VIS-0904', name: 'Demo Visitor', type: 'TempPPE', items: 'Goggle, Apron', size: 'N/A', otp: '330518', status: 'Pending' },
+      { id: 104, empId: 'EMP-1190', name: 'Demo Employee C', type: 'PPE', items: 'Goggle', size: 'N/A', otp: '654120', status: 'Cancelled' }
+    ];
+
+    const reqTypeEl = document.getElementById('reqType');
+    const reqGenderEl = document.getElementById('reqGender');
+    const genderFieldWrap = document.getElementById('genderFieldWrap');
+    const itemCheckboxes = document.getElementById('itemCheckboxes');
+
+    function renderItemOptions() {
+      const t = reqTypeEl.value;
+      const g = reqGenderEl.value;
+      let items = ['Goggle', 'Shoes', 'Apron'];
+      if (t === 'Uniform') {
+        genderFieldWrap.classList.remove('hidden');
+        items = g === 'Male' ? ['Shirt', 'T-Shirt', 'Trouser'] : ['Kurti', 'Shirt', 'Leggings'];
+      } else {
+        genderFieldWrap.classList.add('hidden');
+      }
+      itemCheckboxes.innerHTML = items.map((item, idx) => `
+        <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-950 border border-white/15 text-xs text-slate-200 cursor-pointer hover:border-teal-400/50 transition">
+          <input type="checkbox" name="errpItem" value="${item}" ${idx === 0 ? 'checked' : ''} class="accent-teal-400" />
+          ${item}
+        </label>
+      `).join('');
+    }
+    reqTypeEl.addEventListener('change', renderItemOptions);
+    reqGenderEl.addEventListener('change', renderItemOptions);
+    renderItemOptions();
+
+    function setErrpRole(role) {
+      errpRole = role;
+      const empBtn = document.getElementById('roleEmpBtn');
+      const admBtn = document.getElementById('roleAdminBtn');
+      if (role === 'admin') {
+        admBtn.classList.add('tab-btn-active'); admBtn.classList.remove('text-slate-400');
+        empBtn.classList.remove('tab-btn-active'); empBtn.classList.add('text-slate-400');
+      } else {
+        empBtn.classList.add('tab-btn-active'); empBtn.classList.remove('text-slate-400');
+        admBtn.classList.remove('tab-btn-active'); admBtn.classList.add('text-slate-400');
+      }
+      document.getElementById('roleBanner').textContent = 'Viewing as: ' + (role === 'admin' ? 'Admin' : 'Employee');
+      renderErrpTable();
+      updateReportAccess();
+    }
+    document.getElementById('roleEmpBtn').addEventListener('click', () => setErrpRole('employee'));
+    document.getElementById('roleAdminBtn').addEventListener('click', () => setErrpRole('admin'));
+    document.getElementById('switchAdminFromDenied').addEventListener('click', () => setErrpRole('admin'));
+
+    function switchErrpTab(tab) {
+      const views = { raise: 'viewRaise', pending: 'viewPending', report: 'viewReport' };
+      const btns = { raise: 'tabRaise', pending: 'tabPending', report: 'tabReport' };
+      Object.keys(views).forEach(k => {
+        document.getElementById(views[k]).classList.toggle('hidden', k !== tab);
+        const b = document.getElementById(btns[k]);
+        if (k === tab) {
+          b.classList.add('border-teal-400', 'text-teal-300');
+          b.classList.remove('border-transparent', 'text-slate-400');
+        } else {
+          b.classList.remove('border-teal-400', 'text-teal-300');
+          b.classList.add('border-transparent', 'text-slate-400');
+        }
+      });
+      if (tab === 'report') updateReportAccess();
+    }
+    document.getElementById('tabRaise').addEventListener('click', () => switchErrpTab('raise'));
+    document.getElementById('tabPending').addEventListener('click', () => switchErrpTab('pending'));
+    document.getElementById('tabReport').addEventListener('click', () => switchErrpTab('report'));
+
+    function renderErrpTable() {
+      const body = document.getElementById('errpTableBody');
+      const pendingCount = errpRequests.filter(r => r.status === 'Pending').length;
+      document.getElementById('pendingCount').textContent = pendingCount;
+      body.innerHTML = errpRequests.map(r => {
+        const badge = r.status === 'Pending'
+          ? 'bg-amber-500/15 text-amber-300 border-amber-400/30'
+          : r.status === 'Collected'
+            ? 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30'
+            : 'bg-rose-500/15 text-rose-300 border-rose-400/30';
+        let actions = '<span class="text-slate-600 font-mono text-[11px]">Closed</span>';
+        if (r.status === 'Pending') {
+          actions = errpRole === 'admin'
+            ? `<button type="button" data-action="handover" data-id="${r.id}" class="px-2 py-1 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 hover:bg-emerald-500/30 text-[11px] font-mono mr-1">Handover</button>
+               <button type="button" data-action="cancel" data-id="${r.id}" class="px-2 py-1 rounded-md bg-rose-500/15 border border-rose-400/30 text-rose-300 hover:bg-rose-500/25 text-[11px] font-mono">Cancel</button>`
+            : `<button type="button" data-action="cancel" data-id="${r.id}" class="px-2 py-1 rounded-md bg-rose-500/15 border border-rose-400/30 text-rose-300 hover:bg-rose-500/25 text-[11px] font-mono">Cancel</button>`;
+        }
+        return `
+          <tr class="hover:bg-slate-800/30 transition">
+            <td class="px-3.5 py-3 font-mono text-slate-400">#${r.id}</td>
+            <td class="px-3.5 py-3"><div class="text-white font-medium">${r.name}</div><div class="text-[11px] font-mono text-slate-500">${r.empId}</div></td>
+            <td class="px-3.5 py-3 font-mono text-slate-300">${r.type}</td>
+            <td class="px-3.5 py-3 text-slate-200">${r.items}</td>
+            <td class="px-3.5 py-3 font-mono text-slate-400">${r.size}</td>
+            <td class="px-3.5 py-3 font-mono text-teal-300">${r.otp}</td>
+            <td class="px-3.5 py-3"><span class="px-2 py-0.5 rounded-full border text-[11px] font-mono ${badge}">${r.status}</span></td>
+            <td class="px-3.5 py-3 text-right whitespace-nowrap">${actions}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+    renderErrpTable();
+
+    document.getElementById('errpTableBody').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      const id = Number(btn.dataset.id);
+      const act = btn.dataset.action;
+      const row = errpRequests.find(r => r.id === id);
+      if (!row) return;
+      row.status = act === 'handover' ? 'Collected' : 'Cancelled';
+      renderErrpTable();
+      showToast(`Request #${id} marked ${row.status}`);
+    });
+
+    document.getElementById('errpForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const checked = Array.from(document.querySelectorAll('input[name="errpItem"]:checked')).map(c => c.value);
+      const statusMsg = document.getElementById('formStatusMsg');
+      if (!checked.length) {
+        statusMsg.textContent = 'Select at least one item.';
+        return;
+      }
+      const nextId = errpRequests.length ? Math.max(...errpRequests.map(r => r.id)) + 1 : 101;
+      const otp = String(Math.floor(100000 + Math.random() * 900000));
+      errpRequests.unshift({
+        id: nextId,
+        empId: document.getElementById('reqEmpId').value.trim() || 'EMP-DEMO',
+        name: document.getElementById('reqName').value.trim() || 'Demo User',
+        type: reqTypeEl.value,
+        items: checked.join(', '),
+        size: document.getElementById('reqShoeSize').value,
+        otp,
+        status: 'Pending'
+      });
+      renderErrpTable();
+      statusMsg.textContent = `Submitted #${nextId} · OTP ${otp}`;
+      showToast(`Demo request #${nextId} added (OTP: ${otp})`);
+    });
+
+    function updateReportAccess() {
+      const denied = document.getElementById('reportDenied');
+      const chartWrap = document.getElementById('reportChartWrap');
+      if (errpRole === 'admin') {
+        denied.classList.add('hidden');
+        chartWrap.classList.remove('hidden');
+        renderStockChart();
+      } else {
+        denied.classList.remove('hidden');
+        chartWrap.classList.add('hidden');
+      }
+    }
+
+    function renderStockChart() {
+      const ctx = document.getElementById('stockChart');
+      if (!ctx || !window.Chart) return;
+      if (stockChartInstance) stockChartInstance.destroy();
+      stockChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Goggles', 'Shoes (7)', 'Shoes (8)', 'Shoes (9)', 'Apron', 'Shirt (M)', 'Shirt (L)', 'T-Shirt (M)', 'Kurti (M)'],
+          datasets: [
+            {
+              label: 'Current Stock',
+              data: [44, 28, 36, 31, 40, 38, 29, 34, 25],
+              backgroundColor: 'rgba(45, 212, 191, 0.8)',
+              borderRadius: 6,
+            },
+            {
+              label: 'Previous Stock',
+              data: [52, 34, 42, 39, 46, 45, 35, 41, 30],
+              backgroundColor: 'rgba(148, 163, 184, 0.38)',
+              borderRadius: 6,
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { labels: { color: '#CBD5E1', font: { family: 'JetBrains Mono', size: 11 } } },
+            tooltip: { backgroundColor: '#0F172A', titleColor: '#5EEAD4', bodyColor: '#E2E8F0', borderColor: 'rgba(45,212,191,0.35)', borderWidth: 1 }
+          },
+          scales: {
+            x: { ticks: { color: '#94A3B8', font: { family: 'JetBrains Mono', size: 10 } }, grid: { color: 'rgba(148,163,184,0.08)' } },
+            y: { ticks: { color: '#94A3B8', font: { family: 'JetBrains Mono', size: 10 } }, grid: { color: 'rgba(148,163,184,0.08)' }, beginAtZero: true }
+          }
+        }
+      });
+    }
+
+    // Active nav scroll spy
+    const navLinks = document.querySelectorAll('header nav a[href^="#"]');
+    const sections = Array.from(navLinks).map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY + 140;
+      let activeId = '';
+      sections.forEach(sec => {
+        if (sec.offsetTop <= y) activeId = '#' + sec.id;
+      });
+      navLinks.forEach(a => {
+        if (a.getAttribute('href') === activeId) {
+          a.classList.add('text-teal-300');
+          a.classList.remove('text-slate-400');
+        } else {
+          a.classList.remove('text-teal-300');
+          a.classList.add('text-slate-400');
+        }
+      });
+    }, { passive: true });
+  </script>
+</body>
+</html>
